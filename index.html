@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storefront</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="store-name"></h1>
+      <p id="tagline"></p>
+    </div>
+    <button id="open-cart" class="primary">Cart <span id="count">0</span></button>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+      <select id="sort" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <nav id="categories" aria-label="Categories"></nav>
+    <p id="empty" hidden>No products match your search.</p>
+    <section id="products" aria-label="Products"></section>
+  </main>
+
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button id="close-cart" aria-label="Close cart">✕</button>
+    </div>
+    <p id="cart-empty">Your cart is empty.</p>
+    <ul id="lines"></ul>
+    <form id="checkout">
+      <label>Delivery <select id="delivery"></select></label>
+      <label>Name <input name="name" required pattern=".*\S.*" autocomplete="name"></label>
+      <label>Phone <input name="phone" type="tel" required pattern="[0-9+ ]{7,18}" autocomplete="tel"></label>
+      <label id="address-field" hidden>Address <input id="address" name="address" pattern=".*\S.*" autocomplete="street-address"></label>
+      <label>Note (optional) <textarea name="note" rows="2"></textarea></label>
+      <dl>
+        <dt>Subtotal</dt><dd id="subtotal"></dd>
+        <dt>Delivery</dt><dd id="fee"></dd>
+        <dt class="total">Total</dt><dd class="total" id="total"></dd>
+      </dl>
+      <button class="primary">Order on WhatsApp</button>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+</body>
+</html>
